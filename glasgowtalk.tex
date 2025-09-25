@@ -1,0 +1,549 @@
+\documentclass{beamer}
+
+
+
+%\usepackage{beamerthemesplit}
+\usetheme{Boadilla}
+%\usetheme{default}
+%\useinnertheme{rounded}
+
+%\useoutertheme{shadow}
+\usecolortheme{rose}
+%\usefonttheme{serif}
+\setbeamertemplate{navigation symbols}{}
+\usetheme{Madrid}
+
+\usepackage{amssymb,amsmath,amscd,amsfonts,amsthm,dsfont,color,graphicx}
+\usepackage{amscd}
+%\usepackage[numbers]{natbib}
+% \usepackage[french]{babel}
+%\usepackage[active]{srcltx}
+
+
+% \date[]{}
+
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+
+\AtBeginDocument{
+\let\origtableofcontents=\tableofcontents
+\def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+\def\gobbletableofcontents#1{\origtableofcontents}
+}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{plain}
+\newtheorem*{cor*}{\protect\corollaryname}
+\theoremstyle{definition}
+\newtheorem*{defn*}{\protect\definitionname}
+\theoremstyle{plain}
+\newtheorem*{lem*}{\protect\lemmaname}
+\theoremstyle{plain}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{definition}
+\newtheorem*{prop*}{\protect\propositionname}
+
+\usetheme{Madrid}
+
+\makeatother
+
+\providecommand{\corollaryname}{Corollary}
+\providecommand{\definitionname}{Definitioninition}
+\providecommand{\theoremname}{Theorem}
+\providecommand{\lemmaname}{Lemma}
+\providecommand{\remarkname}{Remark}
+\providecommand{\propositionname}{Proposition}
+
+
+
+
+\newcommand{\Rl}{\mathbb{R}}
+\newcommand{\Cplx}{\mathbb{C}}
+\newcommand{\Itgr}{\mathbb{Z}}
+\newcommand{\Ntrl}{\mathbb{N}}
+\newcommand{\Circ}{\mathbb{T}}
+\newcommand{\Sb}{\mathbb{S}}
+\newcommand{\Disc}{\mathbb{D}}
+\newcommand{\Aff}{\mathbb{A}}
+
+% The Caligraphic alphabet
+\newcommand{\Ac}{\mathcal{A}}
+\newcommand{\Bc}{\mathcal{B}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\Dc}{\mathcal{D}}
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Fc}{\mathcal{F}}
+\newcommand{\Gc}{\mathcal{G}}
+\newcommand{\Hc}{\mathcal{H}}
+\newcommand{\Ic}{\mathcal{I}}
+\newcommand{\Jc}{\mathcal{J}}
+\newcommand{\Kc}{\mathcal{K}}
+\newcommand{\Lc}{\mathcal{L}}
+\newcommand{\Mv}{\mathcal{M}}
+\newcommand{\Nv}{\mathcal{N}}
+\newcommand{\Oc}{\mathcal{O}}
+\newcommand{\Pc}{\mathcal{P}}
+\newcommand{\Qc}{\mathcal{Q}}
+\newcommand{\Rc}{\mathcal{R}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\Tc}{\mathcal{T}}
+\newcommand{\Uc}{\mathcal{U}}
+\newcommand{\Vc}{\mathcal{V}}
+\newcommand{\Wc}{\mathcal{W}}
+\newcommand{\Xc}{\mathcal{X}}
+\newcommand{\Yc}{\mathcal{Y}}
+\newcommand{\Zc}{\mathcal{Z}}
+
+
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Op}{\mathrm{Op}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\Vol}{\mathrm{Vol}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Poly}{\mathrm{Poly}}
+
+\newcommand{\spec}{\mathrm{Spec}}
+\newcommand{\abs}{\mathrm{abs}}
+
+\newcommand{\CV}{\mathrm{CV}}
+\newcommand{\PCV}{\mathrm{PCV}}
+
+
+% Used for highlighting. To remove all highlighting just make the command blank
+\newcommand{\hl}{\color{red}}
+
+
+
+\newcommand{\dom}{\mathrm{dom}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\BS}{\mathfrak{BS}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\re}{\mathrm{re}}
+\newcommand{\im}{\mathrm{im}}
+
+% DOI transformer
+\newcommand{\Ti}{\mathcal{T}}
+
+
+\def\Xint#1{\mathchoice
+{\XXint\displaystyle\textstyle{#1}}%
+{\XXint\textstyle\scriptstyle{#1}}%
+{\XXint\scriptstyle\scriptscriptstyle{#1}}%
+{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$ }
+\vcenter{\hbox{$#2#3$ }}\kern-.6\wd0}}
+\def\qint{\Xint-}
+
+\def\qd{\,{\mathchar'26\mkern-12mu d}}
+
+
+
+
+
+\begin{document}
+
+\title[Quantum Ergodicity in NCG]{Ces\'aro means, Szeg\H{o} limit formulas and Quantum Ergodicity in Noncommutative Geometry}
+
+
+\author[E. McDonald]{Ed McDonald\\
+Based on joint work with E-M Hekkelman}
+
+
+\institute[]{Universit\'e Paris-Est Cr\'eteil}
+
+\makebeamertitle
+
+\begin{frame}{Introduction}
+    This talk is based mostly on the paper
+    \begin{center}
+    ``A noncommutative integral on spectrally truncated spectral triples, and a link with quantum ergodicity"
+    \end{center}
+    written by myself with Eva-Maria Hekkelman and now published in Journal of Functional Analysis this year. See \href{https://arxiv.org/abs/2412.00628}{arXiv:2412.00628}.\\
+
+    See also Eva-Maria's thesis at \href{https://arxiv.org/abs/2506.21950}{arXiv:2506.21950}.
+\end{frame}
+
+\begin{frame}
+    This project arose out of an attempt to study the Connes' integral via spectral truncations. Along the way we found some unexpected connections.
+
+    In particular to:
+    \begin{itemize}
+        \item{} Szeg\H{o} limit formula
+        \item{} Quantum ergodicity
+    \end{itemize}
+    \pause
+    The fact that these things are related to Connes' trace formula is probably not a surprise to experts, but we managed to tie things together in a nice way and put them in a new light.
+\end{frame}
+
+
+\section{Szeg\H{o} limit formula}\label{sec_szego}
+
+\begin{frame}
+    \huge{Section \ref{sec_szego}: Szeg\H{o} limit formula}
+\end{frame}
+
+\begin{frame}\frametitle{Toeplitz matrix associated to a sequence}
+    Let $a = \{a_n\}_{n\in \Itgr}$ be a bi-infinite scalar sequence. For $N\geq 1,$ the $N\times N$-Toeplitz matrix associated to $a$ is
+    \[
+        T_N(a) = \{a_{n-m}\}_{n,m=0}^{N-1} = \begin{pmatrix}
+                                                a_0 & a_{-1} & a_{-2} & \cdots & \cdots & a_{1-N} \\
+                                                a_{1} & a_0 & a_{-1} &  \ddots & \ddots & \vdots \\
+                                                a_{2} & a_{1} & a_0 & \ddots  & \ddots & \vdots\\
+                                                \vdots & \ddots & \ddots & \ddots &  \ddots & a_{-2}\\
+                                                \vdots &   \ddots     &  \ddots   &  \ddots  & \ddots       & a_{-1} \\
+                                                a_{N-1} & \cdots & \cdots &  a_2 & a_1 & a_{0}
+                                             \end{pmatrix}.
+    \]
+    It's just any matrix constant along the diagonals.
+\end{frame}
+
+\begin{frame}{Szeg\H{o}'s limit formula}
+    The determinant of $T_N(a)$ is some complicated polynomial of degree $N$ in $a_{1-N},\ldots,a_0,\ldots,a_{N-1}.$
+    \begin{theorem}[Szeg\H{o}'s (first) limit formula]
+        Let
+        \[
+            f(t) = \sum_{n\in \Itgr} a_n e^{2\pi i n t},\quad 0\leq t\leq 1.
+        \]
+        If $f$ is real, positive and differentiable, then
+        \[
+            \lim_{N\to\infty} \mathrm{det}(T_N(a))^{\frac{1}{N}} = \exp(\int_0^1 \log(f(t))\,dt).
+        \]
+    \end{theorem}
+    (the same is true for $f$ not real and positive, you just have to choose some branch cut of $\log$ avoiding the range of $f,$ and deal with the zeros of $f.$)\\
+    (The assumption of differentiability can be weakened, but at least some regularity is needed).
+\end{frame}
+
+\section{Quantum Ergodicity}\label{sec_qe}
+
+\begin{frame}
+    \huge{Section \ref{sec_qe}: Quantum Ergodicity}
+\end{frame}
+
+\begin{frame}\frametitle{Weyl's law}
+    Let $\Omega\subset \Rl^d$ be a bounded open set (or, more generally, a manifold with boundary).
+
+    The Laplace operator $-\Delta_{\Omega}$ with Dirichlet boundary conditions has discrete spectrum
+    \[
+        \lambda(0,-\Delta_{\Omega}) \leq \lambda(1,-\Delta_{\Omega})\leq \cdots.
+    \]
+    Weyl's law assets that in $d>1,$
+    \[
+        \lambda(n,-\Delta_{\Omega}) \sim 4\pi^2(\frac{\mathrm{Vol}(\Omega)}{d}n)^{\frac{2}{d}},\quad n\to\infty.
+    \]
+\end{frame}
+
+\begin{frame}\frametitle{Weyl's law}
+\begin{center}
+\includegraphics[width=60mm]{eigenfunction_wall_rose3.PNG}
+\end{center}
+\end{frame}
+
+\begin{frame}\frametitle{Weyl's law}
+\begin{center}
+\includegraphics[width=90mm]{eigenvalues_plot.png}
+\end{center}
+(graphics made by Eva-Maria Hekkelman)
+\end{frame}
+
+
+\begin{frame}{Equidistribution of eigenfunctions}
+What about the eigenfunctions? Let $e_n$ be a choice of $L_2$-normalised eigenfunction corresponding to $\lambda(n,-\Delta_{\Omega})$
+\[
+    -\Delta_{\Omega}e_n = \lambda(n,\Omega)e_n,\quad n\geq 0.
+\]
+A domain is said to exhibit ``quantum ergodicity" if as $n\to\infty$ the measures $|e_n(x)|^2dx$ become more and more evenly spread out. Somehow we should have we have the convergence of measures
+\[
+    |e_n(x)|^2dx \to \frac{1}{\mathrm{Vol}(\Omega)}dx
+\]
+in some sense...
+\pause
+There are several distinct ways to make this precise, the most standard is to say that quantum ergodicity is a particular strengthening of the local Weyl law.\\
+\pause
+Quantum ergodicity of $\Omega$ is somehow related to ergodicity of the ``billiards" dynamics on $\Omega.$
+\end{frame}
+
+\begin{frame}
+\begin{center}
+\includegraphics[width=70mm]{typicalstadium.png}
+\end{center}
+A high-energy eigenfunction for the ``Besicovich stadium".
+(image taken from Peter Sarnak, apparently from Douglas Stone)
+\end{frame}
+
+\begin{frame}{An example}
+Let $\Omega = [0,1].$ The eigenvalues are
+\[
+    \lambda(n,-\Delta_{\Omega}) = \pi^2(n+1)^2
+\]
+with
+\[
+    e_n(x) = \sqrt{2}\sin((n+1)\pi x).
+\]
+The measures
+\[
+    |e_n(x)|^2\,dx = 2\sin^2((n+1)\pi x)dx = (1-\cos(2\pi(n+1)x))dx
+\]
+converge (weakly) to the Lebesgue measure $dx,$ because by the Riemann-Lebesgue lemma
+\[
+    \lim_{n\to\infty} \int_0^1 f(x)\cos(2\pi (n+1)x)\,dx = 0
+\]
+for all $f \in C[0,1].$
+\end{frame}
+
+\begin{frame}
+    In the previous example, we had
+    \[
+        \lim_{n\to\infty} \langle e_n,fe_n\rangle = \frac{1}{\mathrm{Vol}(\Omega)}\int_{\Omega} f(x)dx
+    \]
+    in the sense of weak convergence of measures. This is too strong to happen very often,\\
+\pause
+    More common is that there might be some large subset $J\subset \mathbb{N}$ such that
+    \[
+        \lim_{n\in J} \langle e_n,fe_n\rangle = \frac{1}{\mathrm{Vol}(\Omega)}\int_{\Omega} f(x)\,dx.
+    \]
+\pause
+    ``large" meaning that
+    \[
+        \lim_{n\to\infty} \frac{1}{n}|J\cap\{0,\ldots,n-1\}| = 1.
+    \]
+\end{frame}
+
+\begin{frame}{A more formal definition of quantum ergodicity}
+    Say that $\Omega$ exhibits quantum ergodicity if for any $f \in C^\infty(\Omega)$ we have
+    \[
+        \lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1} \left|\langle e_n,fe_n\rangle - \frac{1}{\mathrm{Vol}(\Omega)}\int_{\Omega} f(x)\,dx\right| = 0.
+    \]
+    This turns out to be equivalent to the existence of a set $J$ of density $1$ such that
+    \[
+        \lim_{n\to\infty} \langle e_n,fe_n\rangle = \frac{1}{\mathrm{Vol}(\Omega)}\int_{\Omega} f(x)\,dx
+    \]
+    for all $f\in C^\infty(\Omega)$ (Koopman-von Neumann lemma).
+\end{frame}
+
+\section{Weyl's laws}\label{sec_weyl}
+
+\begin{frame}
+    \huge{Section \ref{sec_weyl}: Weyl's laws}
+\end{frame}
+
+\begin{frame}\frametitle{Weyl's law}
+    Another statement of Weyl's law for a domain $\Omega$ is
+    \[
+        \Tr(\chi_{[0,\lambda]}(-\Delta_{\Omega})) \sim \frac{\mathrm{Vol}(\Omega)}{d(2\pi)^d}\lambda^{\frac{d}{2}},\quad \lambda\to\infty.
+    \]
+    \pause
+    There's also a \emph{local} version of Weyl's law, which says that if $f \in C^\infty_c(\Omega)$ then
+    \[
+        \Tr(M_f\chi_{[0,\lambda]}(-\Delta_{\Omega})) \sim \frac{\lambda^{\frac{d}{2}}}{d(2\pi)^d} \int_{\Omega} f(x)\,dx.
+    \]
+    Here, $M_f\xi(x) = f(x)\xi(x)$ is the operator of pointwise multiplication by $f.$
+\end{frame}
+
+\begin{frame}\frametitle{Weyl's law on manifolds}
+    It's worth noting that the same thing holds on manifolds. Let $(M,g)$ be a $d$-dimensional compact Riemannian manifold, let $\Delta_g$ be the Laplace-Beltrami operator, i.e. in local coordinates
+    \[
+        \Delta_gu = \sum_{j,k=1}^d \det(g)^{-\frac12}\partial_j(\det(g)^{\frac12}g^{j,k}\partial_{k}u).
+    \]\pause
+    Then for all $f \in C^\infty(M),$
+    \[
+        \Tr(M_f\chi_{[0,\lambda]}(-\Delta_{g})) = \lambda^{\frac{d}{2}}\frac{\mathrm{Vol}(S^{d-1})}{d(2\pi)^d}\int_M f\,d\nu_g
+    \]
+    where $\nu_g$ is the Riemannian volume form.\\
+    \pause
+    Similar results hold for other elliptic operators besides $\Delta_g,$ it's a long story...
+\end{frame}
+
+\begin{frame}\frametitle{Microlocal Weyl law}
+    There's also a \emph{microlocal} Weyl law replacing $M_f$ by any order zero classical pseudodifferential operator.
+    \begin{theorem}[Microlocal Weyl's law]
+        Let $A \in \Psi^0(M).$ Then
+        \[
+            \Tr(A\chi_{[0,\lambda]}(-\Delta_g)) \sim \frac{\lambda^{\frac{d}{2}}}{d(2\pi)^d}\int_{S^*M} \sigma_0(A)(x,\xi)\,dxd\xi.
+        \]
+    \end{theorem}
+    Here $S^*M$ is the cosphere bundle, and $\sigma_0(A)$ is the principal symbol of $A.$ \\
+    \pause
+    If you're unfamiliar with this terminology, it's not that important.
+\end{frame}
+
+\begin{frame}\frametitle{Quantum ergodicity as a strengthened Weyl law}
+    The local Weyl is that
+    \[
+        \lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1} \langle e_n,fe_n\rangle - \frac{1}{\mathrm{Vol}(M)}\int_M f\,d\nu_g = 0.
+    \]
+    \pause
+    Clearly just a slightly weaker form of quantum ergodicity
+    \[
+        \lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1} |\langle e_n,fe_n\rangle - \frac{1}{\mathrm{Vol}(M)}\int_M f\,d\nu_g| = 0.
+    \]
+\end{frame}
+
+\section{Connes' integral}\label{sec_connes_integral}
+
+\begin{frame}
+    \huge{Section \ref{sec_connes_integral}: Connes' integral}
+\end{frame}
+
+\begin{frame}\frametitle{Spectral triples}
+    In Connes-style noncommutative geometry, the basic objects are spectral triples $(A,H,D),$ where
+    \begin{itemize}
+        \item{} $H$ is a Hilbert space
+        \item{} $A\subset \Bc(H)$ is a $*$-algebra of bounded operators on $H,$
+        \item{} $D$ is a self-adjoint operator on $H,$ with $(i+D)^{-1}$ compact.
+        \item{} $[D,a]$ is bounded for every $a\in A.$
+    \end{itemize}
+    Sometimes extra assumptions are made: we say that $(A,H,D)$ is $p$-summable if $(i+D)^{-1}\in \Lc_{p,\infty}.$ \\
+    \pause
+    If you're unfamiliar with $\Lc_{p,\infty},$ don't worry I will say more about this later.
+\end{frame}
+
+\begin{frame}\frametitle{The main example}
+    The basic example is given by a manifold $M$ with a volume form $\nu,$ a Hermitian vector bundle $(E,h)$ over $M,$
+    and an elliptic order $1$ operator $D$ which is self-adjoint on $L_2(M,E).$ We have
+    \[
+        (A,H,D) = (C^\infty(M),L_2(M,E),D).
+    \]
+    \pause
+    Sometimes a spectral triple is called a ``noncommutative spin manifold" because the main example Connes' had in mind was when $E$ was a spinor bundle and $D$ was a Dirac operator.
+\end{frame}
+
+\begin{frame}\frametitle{Connes' integral}
+    Connes' noncommutative integral is a linear functional on $A,$ where $(A,H,D)$ is a $p$-summable spectral triple. It was defined as
+    \[
+        \qint a := \frac{\Tr_{\omega}(a(1+D^2)^{-\frac{p}{2}})}{\Tr_{\omega}((1+D^2)^{-\frac{p}{2}})}.
+    \]
+    Where $\Tr_{\omega}$ is a Dixmier trace.
+\end{frame}
+
+\section{Operators, ideals and traces}\label{sec_ideals}
+
+\begin{frame}
+    \huge{Section \ref{sec_ideals}: Operators, ideals and traces}
+\end{frame}
+
+\begin{frame}\frametitle{Singular value sequence}
+    Let $A \in \Kc(H)$ be a compact operator. The $n+1$th singular value of $A$ is the distance of $A$ from the rank $k$ operators in the operator norm.
+    \[
+        \mu(k,A) = \inf\{\|A-R\|_{\infty}\;:\;\mathrm{rank}(R)\leq k\}.
+    \]
+    Let $\mu(A) = \{\mu(k,A)\}_{k=0}^\infty.$ We could also have said that $\mu(k,A) = \lambda(k,|A|)$ is the $(k+1)$th largest eigenvalue of $|A|.$\\
+    \pause
+
+    For $0<p<\infty,$ define
+    \[
+        \Lc_p = \{A\in \Kc(H)\;:\;\mu(A)\in \ell_p\}.
+    \]
+    and
+    \[
+        \Lc_{p,\infty} = \{A\in \Kc(H)\; \mu(k,A) = O(k^{-\frac1p})\}
+    \]
+    These are the Schatten and weak Schatten ideals, respectively.
+\end{frame}
+
+\begin{frame}\frametitle{Traces}
+    The Schatten ideal $\Lc_1$ is also called the trace class, because it is the natural domain for the operator trace
+    \[
+        \Tr(A) = \sum_{k=0}^\infty \lambda(k,A).
+    \]
+    \pause
+    In general, a trace on an ideal $\Ic$ is a unitarily invariant linear functional $\varphi:\Ic\to \Cplx.$ (i.e., $\varphi(AB)=\varphi(BA)$ for all $A\in \Ic.$
+    \pause
+    The weak trace class $\Lc_{1,\infty}$ also has traces!
+    The most famous ones are the Dixmier traces
+    \[
+        \Tr_{\omega}(A) = \omega\left(\left\{\frac{1}{\log(k+2)}\sum_{j=0}^k \mu(j,A)\right\}_{k=0}^\infty\right).
+    \]
+    Here, $\omega$ is an \emph{extended limit}: a continuous linear functional on $\ell_{\infty}$ which coincides with the limit on convergent sequences.
+\end{frame}
+
+\section{The origin of Connes' integral}\label{sec_connes_integral_2}
+
+\begin{frame}
+    \huge{Section \ref{sec_connes_integral_2}: The origin of Connes' integral}
+\end{frame}
+
+\begin{frame}\frametitle{Connes' integration formula}
+%     When we say that a spectral triple $(A,H,D)$ is $p$-summable, what we're really saying is that
+%     \[
+%         (1+D^2)^{-\frac{p}{2}} \in \Lc_{1,\infty}.
+%     \]
+%     i.e., that for some $c>0$ we have
+%     \[
+%         \mu(n,D^2) \geq cn^{\frac{2}{d}}
+%     \]
+%     for large enough $n.$
+    \begin{theorem}
+        Let $(M,g)$ be a compact Riemannian manifold. For $f \in C^\infty(M),$ we have
+        \[
+            \mathrm{Tr}_{\omega}(M_f(1-\Delta_g)^{-\frac{d}{2}}) = \frac{\mathrm{Vol}(S^{d-1})}{d(2\pi)^d}\int_{M} f\,d\nu_g.
+        \]
+    \end{theorem}
+    \pause
+    This should be \emph{compared and contrasted} with the local Weyl law, which says that
+    \[
+        \lim_{\lambda\to \infty} \lambda^{-\frac{d}{2}} \Tr(M_f\chi_{[0,\lambda]}(-\Delta_g)) = \frac{\mathrm{Vol}(S^{d-1})}{d(2\pi)^d}\int_{M} f\,d\nu_g.
+    \]
+    They're different statements! But clearly there is some connection.
+\end{frame}
+
+\begin{frame}{Yes, they are the same}
+\begin{theorem}
+    Let $H$ be a Hilbert space, and let $a \in \Bc(H)$. If there exist constants $C, C(a) \in \Rl$ with
+    \[
+    \Tr(e^{-tD^2}) \sim C t^{-\frac{d}{2}} , \quad \Tr(a e^{-tD^2}) \sim C(a)t^{-\frac{d}{2}},
+    \]
+    then
+    \[
+    \frac{\Tr_\omega (a \langle D\rangle^{-d})}{\Tr_\omega(\langle D \rangle^{-d})} =  \lim_{\lambda \to \infty}\frac{\Tr(a\chi_{[0,\lambda]}(D^2)}{\Tr (\chi_{[0,\lambda]}(D^2))}.
+    \]
+\end{theorem}
+This is in M.-Hekkelman (2025), but fundamentally the idea is not new.
+\end{frame}
+
+\begin{frame}{Szeg\H{o}'s limit theorem in NCG}
+For this theorem, let $P_{\lambda} = \chi_{[0,\lambda]}(|D|).$
+\begin{theorem}
+    Let $(\Ac,H,D)$ be a spectral triple obeying the rather strong assumption that
+    for every $a\in \Ac,$ there is some constant $C(a)$ with
+    \[
+    \Tr(ae^{-tD^2}) \sim C(a) t^{-\frac{p}{2}},
+    \]
+    then for every $f \in C(\Rl)$ with $f(0)=0$ we have{\color{blue}
+    \begin{equation}\label{eq:Szego2}
+    \lim_{\lambda \to \infty}\frac{\Tr(f(P_{\lambda} a P_{\lambda}))}{\Tr(P_{\lambda})}=\qint f(a)
+    \end{equation}}
+\end{theorem}
+In particular,
+\[
+    \lim_{\lambda\to\infty} \mathrm{det}(P_{\lambda}aP_{\lambda})^{\frac{1}{\Tr(P_{\lambda})}} = \exp(\qint \log(a)).
+\]
+\end{frame}
+
+
+
+\begin{frame}{Quantum Ergodicity in NCG}
+\begin{theorem}
+    Let  $(\Ac, H, D)$ be a {\color{red} unital regular spectral triple with local Weyl laws}. Assume that the closure of $\Ac$ in $B(H)$ is separable. If the triple is {\color{red} classically ergodic}, then for every basis $\{e_n\}_{n=0}^\infty$ of eigenvectors of $|D|$ there exists a density one subset $J \subseteq \mathbb{N}$ such that
+    \[
+        \lim_{J\ni n\to \infty}\langle e_n, a e_n \rangle = \qint a, \quad a \in \Ac.
+    \]
+\end{theorem}
+\end{frame}
+
+
+\begin{frame}
+\structure{\begin{center}
+{\Huge{}Thank you for listening!}
+\par\end{center}}
+\end{frame}
+
+
+
+\end{document}
+
